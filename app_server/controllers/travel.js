@@ -1,8 +1,4 @@
-var fs = require('fs');
-
-var trips = JSON.parse(
-  fs.readFileSync('./data/trips.json', 'utf8')
-);
+const trips = require('../../data/trips.json');
 
 const travel = (req, res) => {
   res.render('travel', {
