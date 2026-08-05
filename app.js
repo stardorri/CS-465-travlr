@@ -19,6 +19,31 @@ hbs.registerPartials(
 
 app.use(express.static(path.join(__dirname, 'public')));
 
+// Parse incoming JSON and form data
+app.use(express.json());
+app.use(express.urlencoded({ extended: false }));
+
+// Allow Angular to call the Express API
+app.use((req, res, next) => {
+  res.header('Access-Control-Allow-Origin', 'http://localhost:4200');
+
+  res.header(
+    'Access-Control-Allow-Headers',
+    'Origin, X-Requested-With, Content-Type, Accept'
+  );
+
+  res.header(
+    'Access-Control-Allow-Methods',
+    'GET, POST, PUT, DELETE, OPTIONS'
+  );
+
+  if (req.method === 'OPTIONS') {
+    return res.sendStatus(200);
+  }
+
+  next();
+});
+
 app.use('/', indexRouter);
 app.use('/travel', travelRouter);
 app.use('/api', apiRouter);

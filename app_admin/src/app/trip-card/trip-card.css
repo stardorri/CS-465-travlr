@@ -1,0 +1,13 @@
+.card {
+  height: 100%;
+}
+
+.card-img-top {
+  height: 180px;
+  object-fit: cover;
+}
+
+.card-header {
+  font-weight: bold;
+  font-size: 1.1rem;
+}

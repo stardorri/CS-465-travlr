@@ -38,7 +38,7 @@ if (process.platform === 'win32') {
 
 // Gracefully close the database connection.
 const gracefulShutdown = (message) => {
-  mongoose.connection.close().then(() => {
+  return mongoose.connection.close().then(() => {
     console.log(`Mongoose disconnected through ${message}`);
   });
 };

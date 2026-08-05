@@ -1,0 +1,103 @@
+<div class="container mt-4">
+  <h2>Add Trip</h2>
+
+  <div class="mb-3">
+    <label for="name" class="form-label">Name</label>
+    <input
+      id="name"
+      type="text"
+      class="form-control"
+      name="name"
+      [(ngModel)]="trip.name"
+    >
+  </div>
+
+  <div class="mb-3">
+    <label for="code" class="form-label">Code</label>
+    <input
+      id="code"
+      type="text"
+      class="form-control"
+      name="code"
+      [(ngModel)]="trip.code"
+    >
+  </div>
+
+  <div class="mb-3">
+    <label for="resort" class="form-label">Resort</label>
+    <input
+      id="resort"
+      type="text"
+      class="form-control"
+      name="resort"
+      [(ngModel)]="trip.resort"
+    >
+  </div>
+
+  <div class="mb-3">
+    <label for="length" class="form-label">Length</label>
+    <input
+      id="length"
+      type="text"
+      class="form-control"
+      name="length"
+      [(ngModel)]="trip.length"
+    >
+  </div>
+
+  <div class="mb-3">
+    <label for="start" class="form-label">Start Date</label>
+    <input
+      id="start"
+      type="date"
+      class="form-control"
+      name="start"
+      [(ngModel)]="trip.start"
+    >
+  </div>
+
+  <div class="mb-3">
+    <label for="perPerson" class="form-label">Price Per Person</label>
+    <input
+      id="perPerson"
+      type="number"
+      class="form-control"
+      name="perPerson"
+      [(ngModel)]="trip.perPerson"
+    >
+  </div>
+
+  <div class="mb-3">
+    <label for="image" class="form-label">Image Filename</label>
+    <input
+      id="image"
+      type="text"
+      class="form-control"
+      name="image"
+      [(ngModel)]="trip.image"
+      placeholder="Example: reef1.jpg"
+    >
+  </div>
+
+  <div class="mb-3">
+    <label for="description" class="form-label">Description</label>
+    <textarea
+        class="form-control"
+        name="description"
+        rows="4"
+        [(ngModel)]="trip.description">
+    </textarea>
+  </div>
+
+  <button
+    type="button"
+    class="btn btn-primary"
+    (click)="saveTrip()">
+    Save Trip
+  </button>
+
+  <hr class="my-4">
+
+  <h4>Form Preview</h4>
+  <pre>{{ trip | json }}</pre>
+</div>
