@@ -1,49 +1,60 @@
-import { Injectable } from '@angular/core';
+import { Inject, Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { User } from '../models/user';
+import { AuthResponse } from '../models/auth-response';
+import { BROWSER_STORAGE } from '../storage';
 
 @Injectable({
   providedIn: 'root'
 })
 export class TripDataService {
-  private apiBaseUrl = 'http://localhost:3000/api';
+  baseUrl = 'http://localhost:3000/api';
 
-  constructor(private http: HttpClient) {}
+  constructor(
+    private http: HttpClient,
+    @Inject(BROWSER_STORAGE) private storage: Storage
+  ) {}
 
-  // GET all trips
   getTrips(): Observable<any[]> {
-    return this.http.get<any[]>(
-      `${this.apiBaseUrl}/trips`
-    );
+    return this.http.get<any[]>(`${this.baseUrl}/trips`);
   }
 
-  // GET one trip
   getTrip(tripCode: string): Observable<any> {
-    return this.http.get<any>(
-      `${this.apiBaseUrl}/trips/${tripCode}`
-    );
+    return this.http.get<any>(`${this.baseUrl}/trips/${tripCode}`);
   }
 
-  // POST a new trip
   addTrip(trip: any): Observable<any> {
-    return this.http.post<any>(
-      `${this.apiBaseUrl}/trips`,
-      trip
-    );
+    return this.http.post<any>(`${this.baseUrl}/trips`, trip);
   }
 
-  // PUT an existing trip
   updateTrip(tripCode: string, trip: any): Observable<any> {
-    return this.http.put<any>(
-      `${this.apiBaseUrl}/trips/${tripCode}`,
-      trip
-    );
+    return this.http.put<any>(`${this.baseUrl}/trips/${tripCode}`, trip);
   }
 
-    // DELETE a trip
   deleteTrip(tripCode: string): Observable<any> {
-    return this.http.delete<any>(
-      `${this.apiBaseUrl}/trips/${tripCode}`
-    );
+    return this.http.delete<any>(`${this.baseUrl}/trips/${tripCode}`);
+  }
+
+  login(user: User, passwd: string): Observable<AuthResponse> {
+    return this.handleAuthAPICall('login', user, passwd);
+  }
+
+  register(user: User, passwd: string): Observable<AuthResponse> {
+    return this.handleAuthAPICall('register', user, passwd);
+  }
+
+  private handleAuthAPICall(
+    endpoint: string,
+    user: User,
+    passwd: string
+  ): Observable<AuthResponse> {
+    const formData = {
+      name: user.name,
+      email: user.email,
+      password: passwd
+    };
+
+    return this.http.post<AuthResponse>(`${this.baseUrl}/${endpoint}`, formData);
   }
 }

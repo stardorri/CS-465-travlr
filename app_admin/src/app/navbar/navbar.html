@@ -1,0 +1,22 @@
+<nav class="navbar navbar-expand navbar-dark bg-dark mb-4">
+  <div class="container">
+    <a class="navbar-brand" routerLink="/">Travlr Admin</a>
+
+    <div class="navbar-nav me-auto">
+      <a class="nav-link" routerLink="/">Trips</a>
+      @if (isLoggedIn()) {
+        <a class="nav-link" routerLink="/add-trip">Add Trip</a>
+      }
+    </div>
+
+    <div class="navbar-nav">
+      @if (!isLoggedIn()) {
+        <a class="nav-link" routerLink="/login">Log In</a>
+      } @else {
+        <button class="btn btn-link nav-link" type="button" (click)="onLogout()">
+          Log Out
+        </button>
+      }
+    </div>
+  </div>
+</nav>

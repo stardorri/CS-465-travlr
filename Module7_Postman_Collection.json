@@ -1,0 +1,86 @@
+{
+  "info": {
+    "name": "CS 465 Module 7 Security Tests",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000/api" },
+    { "key": "token", "value": "" },
+    { "key": "tripCode", "value": "GALR210214" }
+  ],
+  "item": [
+    {
+      "name": "1 - Register Mock Admin User",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/x-www-form-urlencoded" }],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            { "key": "name", "value": "Module Seven Admin", "type": "text" },
+            { "key": "email", "value": "module7.admin@example.com", "type": "text" },
+            { "key": "password", "value": "TravlrPass123!", "type": "text" }
+          ]
+        },
+        "url": "{{baseUrl}}/register"
+      },
+      "event": [{
+        "listen": "test",
+        "script": { "exec": [
+          "pm.test('Registration returns success', function () { pm.expect(pm.response.code).to.be.oneOf([200, 409]); });",
+          "if (pm.response.code === 200) { pm.collectionVariables.set('token', pm.response.json().token); }"
+        ]}
+      }]
+    },
+    {
+      "name": "2 - Login Mock Admin User",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/x-www-form-urlencoded" }],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            { "key": "email", "value": "module7.admin@example.com", "type": "text" },
+            { "key": "password", "value": "TravlrPass123!", "type": "text" }
+          ]
+        },
+        "url": "{{baseUrl}}/login"
+      },
+      "event": [{
+        "listen": "test",
+        "script": { "exec": [
+          "pm.test('Login returns a JWT', function () { pm.response.to.have.status(200); pm.expect(pm.response.json().token).to.be.a('string'); });",
+          "if (pm.response.code === 200) { pm.collectionVariables.set('token', pm.response.json().token); }"
+        ]}
+      }]
+    },
+    {
+      "name": "3 - Protected Trip Update With Bearer Token",
+      "request": {
+        "method": "PUT",
+        "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }] },
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"code\": \"{{tripCode}}\",\n  \"name\": \"Most Excellent Mega Reef Dive\",\n  \"length\": \"4 nights / 5 days\",\n  \"start\": \"2026-02-14\",\n  \"resort\": \"Emerald Bay, 3 stars\",\n  \"perPerson\": \"799.00\",\n  \"image\": \"reef1.jpg\",\n  \"description\": \"Module Seven authenticated update test.\"\n}"
+        },
+        "url": "{{baseUrl}}/trips/{{tripCode}}"
+      }
+    },
+    {
+      "name": "4 - Protected Update Without Token Should Fail",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\"name\":\"Unauthorized change\"}" },
+        "url": "{{baseUrl}}/trips/{{tripCode}}"
+      },
+      "event": [{
+        "listen": "test",
+        "script": { "exec": [
+          "pm.test('Missing bearer token is rejected', function () { pm.response.to.have.status(401); });"
+        ]}
+      }]
+    }
+  ]
+}

@@ -20,11 +20,13 @@
 
     <p class="card-text" [innerHTML]="trip.description"></p>
 
-    <a
-      class="btn btn-primary"
-      [routerLink]="['/edit-trip', trip.code]"
-    >
-      Edit
-    </a>
+    @if (isLoggedIn()) {
+      <a
+        class="btn btn-primary"
+        [routerLink]="['/edit-trip', trip.code]"
+      >
+        Edit
+      </a>
+    }
   </div>
 </div>

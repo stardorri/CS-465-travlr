@@ -1,0 +1,51 @@
+<div class="container mt-4">
+  <div class="row justify-content-center">
+    <div class="col-12 col-md-8 col-lg-6">
+      <h2>Login</h2>
+
+      <form (ngSubmit)="onLoginSubmit()">
+        @if (formError) {
+          <div role="alert" class="alert alert-danger">{{ formError }}</div>
+        }
+
+        <div class="mb-3">
+          <label for="name" class="form-label">Name</label>
+          <input
+            id="name"
+            type="text"
+            class="form-control"
+            name="name"
+            placeholder="Enter Name"
+            [(ngModel)]="credentials.name"
+          >
+        </div>
+
+        <div class="mb-3">
+          <label for="email" class="form-label">Email Address</label>
+          <input
+            id="email"
+            type="email"
+            class="form-control"
+            name="email"
+            placeholder="Enter email address"
+            [(ngModel)]="credentials.email"
+          >
+        </div>
+
+        <div class="mb-3">
+          <label for="password" class="form-label">Password</label>
+          <input
+            id="password"
+            type="password"
+            class="form-control"
+            name="password"
+            placeholder="Enter password"
+            [(ngModel)]="credentials.password"
+          >
+        </div>
+
+        <button type="submit" class="btn btn-primary">Sign In!</button>
+      </form>
+    </div>
+  </div>
+</div>

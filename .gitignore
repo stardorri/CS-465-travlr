@@ -1,0 +1,13 @@
+# Environment secrets
+.env
+
+# Dependencies
+node_modules/
+app_admin/node_modules/
+
+# Angular build output
+app_admin/dist/
+
+# Editor / OS files
+.DS_Store
+Thumbs.db
